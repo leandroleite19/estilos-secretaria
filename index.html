@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Veja os 3 jeitos de conversar da sua secretária no WhatsApp e escolha o seu.">
+<meta property="og:title" content="Escolha o jeito da sua secretária">
+<meta property="og:description" content="Direto ao ponto, Parceira do dia a dia ou Relatório organizado: veja os 3 no celular e escolha.">
+<meta property="og:image" content="https://leandroleite19.github.io/estilos-secretaria/img/fachada.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/marlene.jpg">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Escolha o jeito da sua secretária</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* Identidade Marlene: faixa azul-petróleo com a fachada pixel art; 3 celulares lado a lado com o mesmo assunto em cada estilo */
+:root{
+  --bg:oklch(0.975 0.006 200); --surface:oklch(1 0 0); --fg:oklch(0.22 0.03 230); --muted:oklch(0.5 0.025 225);
+  --line:oklch(0.9 0.012 210); --accent:oklch(0.42 0.08 215); --accent-fg:oklch(0.98 0.005 200);
+  --amber:oklch(0.75 0.15 70); --amber-soft:oklch(0.93 0.05 75); --amber-fg:oklch(0.35 0.08 60);
+  --hero-a:oklch(0.3 0.06 225); --hero-b:oklch(0.42 0.08 210); --hero-fg:oklch(0.98 0.005 200); --placa:oklch(0.3 0.06 225);
+  --shadow:0 1px 2px oklch(0.22 0.03 230 / 6%),0 10px 30px -12px oklch(0.22 0.03 230 / 25%);
+  /* WhatsApp (fixo nos dois temas: é a tela do celular) */
+  --wa-bg:#efeae2; --wa-top:#075e54; --wa-in:#ffffff; --wa-out:#d9fdd3; --wa-txt:#111b21; --wa-sub:#667781; --wa-link:#027eb5;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --pixel:"Pixelify Sans","Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:oklch(0.19 0.02 230); --surface:oklch(0.24 0.025 230); --fg:oklch(0.95 0.008 205); --muted:oklch(0.72 0.02 220);
+  --line:oklch(0.33 0.025 225); --accent:oklch(0.72 0.09 210); --accent-fg:oklch(0.18 0.03 230);
+  --amber:oklch(0.8 0.14 72); --amber-soft:oklch(0.34 0.06 70); --amber-fg:oklch(0.9 0.08 75);
+  --hero-a:oklch(0.22 0.05 228); --hero-b:oklch(0.32 0.07 212); color-scheme:dark}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--hero-fg)}
+.hero-in{max-width:1120px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) 0;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+.hero-txt{display:flex;flex-direction:column;gap:12px;padding-bottom:36px;min-width:0}
+.tag{font-family:var(--pixel);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);font-size:15px}
+h1{font-weight:800;font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0;text-wrap:balance}
+.lead{opacity:.9;max-width:58ch;margin:0}
+.fachada{position:relative}
+.fachada img{display:block;width:100%;image-rendering:pixelated}
+.placa{position:absolute;left:19%;right:19%;top:17.5%;height:15%;display:grid;place-items:center;font-family:var(--pixel);font-weight:700;color:var(--placa);font-size:clamp(14px,2.6vw,28px);letter-spacing:.1em;text-align:center;line-height:1}
+.wrap{max-width:1120px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left,0px)) 64px;display:flex;flex-direction:column;gap:24px}
+.cenas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cenas b{font-weight:700;margin-right:4px}
+.chip{all:unset;cursor:pointer;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.chip:hover{border-color:var(--accent)}
+.chip:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.nome{display:flex;flex-direction:column;gap:2px}
+.nome b{font-size:20px;font-weight:800;display:flex;gap:8px;align-items:center}
+.nome span{color:var(--muted);font-size:14px;min-height:2.9em}
+.cel{background:#1d1f21;border-radius:34px;padding:10px;box-shadow:var(--shadow)}
+.tela{background:var(--wa-bg);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;min-height:520px;color:var(--wa-txt)}
+.topo{background:var(--wa-top);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.topo img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#fff}
+.topo b{display:block;font-size:15px;line-height:1.2}
+.topo small{font-size:12px;opacity:.8}
+.conversa{padding:14px 10px 18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.4}
+.msg{max-width:88%;padding:6px 9px 4px;border-radius:8px;box-shadow:0 1px .5px rgba(0,0,0,.13);white-space:pre-wrap;word-wrap:break-word}
+.msg time{display:block;text-align:right;font-size:10.5px;color:var(--wa-sub);margin-top:2px}
+.ele{align-self:flex-end;background:var(--wa-out);border-top-right-radius:2px}
+.ela{align-self:flex-start;background:var(--wa-in);border-top-left-radius:2px}
+.foto-msg{align-self:flex-end;background:var(--wa-out);padding:4px;border-radius:8px;max-width:70%}
+.foto-msg .doc{background:#fff;border-radius:6px;padding:10px 12px;font-size:12.5px;display:flex;gap:8px;align-items:center}
+.lista{align-self:flex-start;background:var(--wa-in);border-radius:8px;border-top-left-radius:2px;max-width:88%;box-shadow:0 1px .5px rgba(0,0,0,.13);overflow:hidden}
+.lista p{margin:0;padding:6px 9px 6px;white-space:pre-wrap}
+.lista .btn{border-top:1px solid #e9edef;color:var(--wa-link);text-align:center;padding:8px;font-weight:600;font-size:13px}
+.lista .ops{border-top:1px solid #e9edef;padding:6px 10px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--wa-sub)}
+.lista .ops span::before{content:"○ ";color:var(--wa-link)}
+.escolher{all:unset;cursor:pointer;text-align:center;background:var(--accent);color:var(--accent-fg);font-weight:800;border-radius:12px;padding:12px 16px}
+.escolher:hover{filter:brightness(1.08)}
+.escolher:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.nota{color:var(--muted);font-size:14px;margin:0}
+.ok{background:var(--amber-soft);color:var(--amber-fg);border-radius:10px;padding:12px 14px;font-weight:600}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr}.fachada{max-width:420px}.trio{grid-template-columns:1fr;max-width:420px;margin:0 auto;width:100%}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <div class="hero-txt">
+    <span class="tag">Sua secretária no WhatsApp</span>
+    <h1 id="titulo">Escolha o jeito da sua secretária conversar</h1>
+    <p class="lead" id="lead">Ela faz o mesmo trabalho nos 3 estilos: muda só o jeito de falar com você. Veja o mesmo assunto nos 3 celulares e escolha o que combina com o seu dia a dia.</p>
+  </div>
+  <div class="fachada"><img src="img/fachada.png" alt="Fachada da oficina em pixel art"><div class="placa" id="placa">SUA OFICINA</div></div>
+</div></header>
+
+<main class="wrap">
+  <div class="cenas" role="group" aria-label="Assunto da conversa">
+    <b>Assunto:</b>
+    <button class="chip" data-cena="contas" aria-pressed="true">💰 Contas da semana</button>
+    <button class="chip" data-cena="boleto" aria-pressed="false">🧾 Chegou um boleto</button>
+    <button class="chip" data-cena="patio" aria-pressed="false">🚗 Carros do dia</button>
+  </div>
+  <div class="trio" id="trio"></div>
+  <p class="ok" id="ok" hidden></p>
+  <p class="nota">Os nomes e valores são de exemplo. Você pode trocar de estilo quando quiser, é só pedir para ela no WhatsApp.</p>
+</main>
+
+<script>
+const q = new URLSearchParams(location.search);
+const NOME = q.get('nome') || 'Marlene';
+const DONO = q.get('dono') || 'Zé';
+const OFICINA = q.get('oficina') || 'Sua oficina';
+const ZAP = (q.get('zap') || '').replace(/\D/g, '');
+const FOTO = q.get('foto') === 'wanessa' ? 'img/wanessa.jpg' : 'img/marlene.jpg';
+document.getElementById('placa').textContent = OFICINA.toUpperCase();
+if (q.get('nome')) document.getElementById('titulo').textContent = DONO + ', escolha o jeito da ' + NOME + ' conversar';
+
+const ESTILOS = [
+  { id: 'direto', emoji: '⚡', nome: 'Direto ao ponto', para: 'Para quem lê no meio do serviço e quer só o essencial.' },
+  { id: 'parceira', emoji: '😊', nome: 'Parceira do dia a dia', para: 'Conversa leve, de gente de confiança da equipe.' },
+  { id: 'relatorio', emoji: '📋', nome: 'Relatório organizado', para: 'Tudo em tópicos, para decidir de uma vez.' }
+];
+
+// cada cena: pergunta do dono (ou anexo) + a resposta em cada estilo (balões + lista opcional)
+const CENAS = {
+  contas: {
+    dono: { t: 'O que vence essa semana?' },
+    direto: { b: ['💰 4 contas vencem essa semana: *R$ 4.870*\n🚗 Barra: Alfa R$ 1.850 (qua) · Beta R$ 620 (sex)\n🚗 Niterói: Gama R$ 1.400 (qui) · Delta R$ 1.000 (sex)\n⚠️ A da Alfa vence amanhã'],
+      l: { p: 'Lanço os pagamentos?', o: ['Todas as 4', 'Só a de amanhã', 'Agora não'] } },
+    parceira: { b: ['Oi, ' + DONO + '! 😊\nEssa semana vencem 4 contas, somando R$ 4.870 💰\nA mais urgente é a da Alfa (R$ 1.850, na Barra), que vence amanhã. As outras ficam pra quinta e sexta, tudo sob controle 👍'],
+      l: { p: 'Quer que eu já lance os pagamentos?', o: ['Pode lançar todas', 'Só a de amanhã', 'Depois eu vejo'] } },
+    relatorio: { b: ['💰 *Contas da semana*\n\n🚗 *Barra*\n• Alfa · qua 02 — R$ 1.850,00\n• Beta · sex 04 — R$ 620,00\n\n🚗 *Niterói*\n• Gama · qui 03 — R$ 1.400,00\n• Delta · sex 04 — R$ 1.000,00\n\n*Total: R$ 4.870,00*'],
+      l: { p: 'Como quer seguir?', o: ['Lançar todas', 'Só Barra', 'Só Niterói', 'Agora não'] } }
+  },
+  boleto: {
+    dono: { anexo: '🧾 boleto_freios_rio.pdf', t: 'Lança esse aí' },
+    direto: { b: ['🧾 Freios Rio · *R$ 1.150* · vence 10/12\nPlano: Peças · Boleto 1x · sem duplicidade ✅'],
+      l: { p: 'Qual unidade?', o: ['Barra', 'Niterói'] } },
+    parceira: { b: ['Recebi o boleto da Freios Rio 👀\nR$ 1.150, vence dia 10/12. Já conferi aqui e não tem nenhum lançamento igual, pode ficar tranquilo 😉'],
+      l: { p: 'É de qual unidade?', o: ['Barra', 'Niterói'] } },
+    relatorio: { b: ['🧾 *Proposta de lançamento*\n• Fornecedor: Freios Rio\n• Valor: R$ 1.150,00\n• Vencimento: 10/12\n• Plano: Peças · Boleto 1x\n• Duplicidade: nenhuma ✅'],
+      l: { p: 'Falta a unidade para eu lançar:', o: ['Barra', 'Niterói'] } }
+  },
+  patio: {
+    dono: { t: 'Como tá o pátio hoje?' },
+    direto: { b: ['🚗 12 carros no pátio · *4 para entregar hoje*\n✅ 2 prontos (Onix e HB20)\n⚠️ Corolla esperando peça\n📌 Gol: orçamento sem resposta há 2 dias'],
+      l: { p: 'Cobro o cliente do Gol?', o: ['Sim, manda mensagem', 'Não, deixa'] } },
+    parceira: { b: ['O pátio tá movimentado hoje, ' + DONO + '! 🚗\nSão 12 carros e 4 saem hoje. O Onix e o HB20 já estão prontinhos ✅ O Corolla ainda espera a peça, e o cliente do Gol não respondeu o orçamento faz 2 dias 😕'],
+      l: { p: 'Quer que eu dê um toque no cliente do Gol?', o: ['Pode chamar ele', 'Deixa comigo'] } },
+    relatorio: { b: ['🚗 *Pátio hoje* · 12 carros\n\n✅ *Prontos*\n• Onix · Barra\n• HB20 · Niterói\n\n⚠️ *Atenção*\n• Corolla · esperando peça\n• Gol · orçamento sem resposta (2 dias)\n\n*Entregas previstas hoje: 4*'],
+      l: { p: 'Próximo passo:', o: ['Cobrar cliente do Gol', 'Avisar donos dos prontos', 'Nada por agora'] } }
+  }
+};
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const zap = (s) => esc(s).replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
+let hora = 9 * 60 + 12;
+const relogio = () => { const h = Math.floor(hora / 60), m = hora % 60; hora += 1; return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
+
+function celular(estilo, cena) {
+  hora = 9 * 60 + 12;
+  const c = CENAS[cena], r = c[estilo.id];
+  let h = '';
+  if (c.dono.anexo) h += '<div class="foto-msg"><div class="doc">📄 ' + esc(c.dono.anexo) + '</div></div>';
+  h += '<div class="msg ele">' + zap(c.dono.t) + '<time>' + relogio() + ' ✓✓</time></div>';
+  for (const b of r.b) h += '<div class="msg ela">' + zap(b) + '<time>' + relogio() + '</time></div>';
+  if (r.l) h += '<div class="lista"><p>' + zap(r.l.p) + '</p><div class="ops">' + r.l.o.map((o) => '<span>' + esc(o) + '</span>').join('') + '</div><div class="btn">☰ Escolher</div></div>';
+  return '<div class="cel"><div class="tela"><div class="topo"><img src="' + FOTO + '" alt=""><div><b>' + esc(NOME) + '</b><small>online</small></div></div><div class="conversa">' + h + '</div></div></div>';
+}
+
+function render(cena) {
+  document.getElementById('trio').innerHTML = ESTILOS.map((e) =>
+    '<div class="col"><div class="nome"><b>' + e.emoji + ' ' + esc(e.nome) + '</b><span>' + esc(e.para) + '</span></div>' + celular(e, cena) +
+    '<button class="escolher" data-id="' + e.id + '">Quero este estilo</button></div>').join('');
+  document.querySelectorAll('.escolher').forEach((b) => b.onclick = () => escolher(b.dataset.id));
+}
+
+function escolher(id) {
+  const e = ESTILOS.find((x) => x.id === id);
+  const texto = 'Escolho o estilo ' + e.emoji + ' ' + e.nome + ' para a ' + NOME + '.';
+  const ok = document.getElementById('ok');
+  if (ZAP) { location.href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(texto); return; }
+  (navigator.clipboard ? navigator.clipboard.writeText(texto) : Promise.reject()).then(
+    () => { ok.textContent = '✅ Copiado: "' + texto + '" Cole no WhatsApp da sua secretária.'; ok.hidden = false; },
+    () => { ok.textContent = 'Mande para a sua secretária: "' + texto + '"'; ok.hidden = false; });
+}
+
+document.querySelectorAll('.chip').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  render(b.dataset.cena);
+});
+render('contas');
+</script>
+</body></html>
